@@ -38,3 +38,7 @@ extend-exclude = ["src/ticket_service"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["B008"]
+
+[tool.coverage.run]
+# Day 17: SQLAlchemy asyncio runs route code in greenlets; without this, lines after an await look uncovered.
+concurrency = ["thread", "greenlet"]

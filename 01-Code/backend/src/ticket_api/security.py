@@ -40,15 +40,6 @@ def token_lifetime() -> timedelta:
 _UNUSED_HASH = hasher.hash(os.urandom(16).hex())
 
 
-def authenticate(db: Session, email: str, password: str) -> models.User | None:
-    user = db.scalar(select(models.User).where(models.User.email == email.strip().lower()))
-    try:
-        hasher.verify(user.password_hash if user else _UNUSED_HASH, password)
-    except (VerificationError, InvalidHashError):
-        return None
-    return user
-
-
 def create_token(user_id: int, now: datetime | None = None) -> str:
     now = now or datetime.now(UTC)
     claims = {"sub": str(user_id), "iss": ISSUER, "iat": now, "exp": now + token_lifetime()}

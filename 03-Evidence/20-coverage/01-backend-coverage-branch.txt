@@ -1,0 +1,18 @@
+src/ticket_api/database.py                  39      5      6      3    82%
+src/ticket_api/dependencies.py              69     10      6      0    84%
+src/ticket_api/errors.py                    77      3      6      1    95%
+src/ticket_api/knowledge/__init__.py         0      0      0      0   100%
+src/ticket_api/knowledge/embeddings.py      15      5      2      0    59%
+src/ticket_api/knowledge/store.py           73      2     10      0    98%
+src/ticket_api/main.py                      44      0      8      0   100%
+src/ticket_api/routers/__init__.py           0      0      0      0   100%
+src/ticket_api/routers/agent.py             52      0     10      0   100%
+src/ticket_api/routers/ai.py                38      0      4      0   100%
+src/ticket_api/routers/auth.py              33      0      2      0   100%
+src/ticket_api/routers/knowledge.py         64      2      4      0    97%
+src/ticket_api/routers/system.py             6      0      0      0   100%
+src/ticket_api/routers/tickets.py           78      0     10      0   100%
+src/ticket_api/security.py                  85      7     18      1    92%
+src/ticket_api/sla.py                       42      0     12      0   100%
+TOTAL                                     1908     65    266     17    96%
+500 passed in 69.16s (0:01:09)

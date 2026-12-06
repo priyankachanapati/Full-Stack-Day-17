@@ -1,0 +1,52 @@
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 43%]
+........................................................................ [ 57%]
+........................................................................ [ 71%]
+........................................................................ [ 86%]
+.....................................................................    [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                     Stmts   Miss Branch BrPart  Cover
+--------------------------------------------------------------------------
+src/ticket_api/__init__.py                   0      0      0      0   100%
+src/ticket_api/agent/__init__.py             0      0      0      0   100%
+src/ticket_api/agent/approvals.py           43      2     12      1    95%
+src/ticket_api/agent/audit.py               34      1     14      1    96%
+src/ticket_api/agent/executor.py            19      0      2      0   100%
+src/ticket_api/agent/mcp_server.py          81      3     10      3    93%
+src/ticket_api/agent/runner.py             152     14     28      4    89%
+src/ticket_api/agent/tools.py              143      0     24      0   100%
+src/ticket_api/ai/__init__.py                0      0      0      0   100%
+src/ticket_api/ai/chat.py                   47      1      8      0    98%
+src/ticket_api/ai/logs.py                   16      0      4      0   100%
+src/ticket_api/ai/pii.py                    22      0      2      0   100%
+src/ticket_api/ai/provider.py               99      5     26      2    94%
+src/ticket_api/ai/records.py                45      0     14      0   100%
+src/ticket_api/ai/settings.py               19      0      0      0   100%
+src/ticket_api/ai/triage.py                124      0     12      0   100%
+src/ticket_api/database.py                  39      5      6      3    82%
+src/ticket_api/dependencies.py              69      2      6      0    97%
+src/ticket_api/errors.py                    77      3      6      1    95%
+src/ticket_api/knowledge/__init__.py         0      0      0      0   100%
+src/ticket_api/knowledge/embeddings.py      15      5      2      0    59%
+src/ticket_api/knowledge/store.py           73      0     10      0   100%
+src/ticket_api/main.py                      44      0      8      0   100%
+src/ticket_api/models.py                   109      0      0      0   100%
+src/ticket_api/routers/__init__.py           0      0      0      0   100%
+src/ticket_api/routers/agent.py             52      0     10      0   100%
+src/ticket_api/routers/ai.py                38      0      4      0   100%
+src/ticket_api/routers/auth.py              33      0      2      0   100%
+src/ticket_api/routers/knowledge.py         64      2      4      0    97%
+src/ticket_api/routers/system.py             6      0      0      0   100%
+src/ticket_api/routers/tickets.py           78      0     10      0   100%
+src/ticket_api/schemas.py                  213      0      6      0   100%
+src/ticket_api/security.py                  78      1     18      1    98%
+src/ticket_api/seed.py                      27      5      6      1    76%
+src/ticket_api/sla.py                       42      0     12      0   100%
+--------------------------------------------------------------------------
+TOTAL                                     1901     49    266     17    97%
+Coverage HTML written to dir ../../03-Evidence/20-coverage/html
+Coverage JSON written to file ../../03-Evidence/20-coverage/coverage.json
+501 passed in 71.84s (0:01:11)

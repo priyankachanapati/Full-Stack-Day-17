@@ -1,0 +1,47 @@
+
+== backend: ruff + pytest with coverage
+E501 Line too long (109 > 100)
+ --> eval/knowledge/run_kb_eval.py:1:101
+  |
+1 | """Day 17 retrieval evaluation: the 40-ticket corpus and 10 queries through the REAL API with the REAL model.
+  |                                                                                                     ^^^^^^^^^
+2 |
+3 | Usage (in backend/):  PYTHONPATH=src uv run python eval/knowledge/run_kb_eval.py <out-dir>
+  |
+
+E501 Line too long (110 > 100)
+ --> eval/knowledge/run_kb_eval.py:4:101
+  |
+3 | Usage (in backend/):  PYTHONPATH=src uv run python eval/knowledge/run_kb_eval.py <out-dir>
+4 | Everything lives in a temporary folder (database from the migrations, ChromaDB). Writes <out-dir>/results.json
+  |                                                                                                     ^^^^^^^^^^
+5 | and <out-dir>/top3.md (the top 3 per query with area and score). The automatic area check is only a help;
+6 | the relevance judgement is made by reading the suggestions (evaluation-sheet.md).
+  |
+
+E501 Line too long (105 > 100)
+ --> eval/knowledge/run_kb_eval.py:5:101
+  |
+3 | Usage (in backend/):  PYTHONPATH=src uv run python eval/knowledge/run_kb_eval.py <out-dir>
+4 | Everything lives in a temporary folder (database from the migrations, ChromaDB). Writes <out-dir>/results.json
+5 | and <out-dir>/top3.md (the top 3 per query with area and score). The automatic area check is only a help;
+  |                                                                                                     ^^^^^
+6 | the relevance judgement is made by reading the suggestions (evaluation-sheet.md).
+7 | """
+  |
+
+Found 3 errors.
+
+== llm-activities: ruff + pytest
+All checks passed!
+24 passed in 0.37s
+
+== agent-activities (Day 15 Activity 1): ruff + pytest
+All checks passed!
+5 passed in 0.04s
+
+== frontend: lint, typecheck, vitest
+oxlint: no warnings
+tsc: no errors
+ Test Files  15 passed (15)
+      Tests  101 passed (101)

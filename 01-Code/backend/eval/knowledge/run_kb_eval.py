@@ -1,9 +1,11 @@
-"""Day 17 retrieval evaluation: the 40-ticket corpus and 10 queries through the REAL API with the REAL model.
+"""Day 17 retrieval evaluation: the 40-ticket corpus and 10 queries through the REAL API with the
+REAL model.
 
 Usage (in backend/):  PYTHONPATH=src uv run python eval/knowledge/run_kb_eval.py <out-dir>
-Everything lives in a temporary folder (database from the migrations, ChromaDB). Writes <out-dir>/results.json
-and <out-dir>/top3.md (the top 3 per query with area and score). The automatic area check is only a help;
-the relevance judgement is made by reading the suggestions (evaluation-sheet.md).
+Everything lives in a temporary folder (database from the migrations, ChromaDB). Writes
+<out-dir>/results.json and <out-dir>/top3.md (the top 3 per query with area and score). The
+automatic area check is only a help; the relevance judgement is made by reading the suggestions
+(evaluation-sheet.md).
 """
 
 import json

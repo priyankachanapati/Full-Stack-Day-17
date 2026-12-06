@@ -89,3 +89,28 @@ def test_real_embedder_is_lazy_and_named():
 def test_hashing_embedder_is_deterministic():
     one, two = HashingEmbedder().embed(["Printer jams"]), HashingEmbedder().embed(["printer JAMS"])
     assert one == two
+
+
+def test_knowledge_base_factory(monkeypatch, tmp_path):
+    """get_knowledge_base(): off with KNOWLEDGE_ENABLED=0, a persistent store in KNOWLEDGE_DIR, None
+    (logged) when the folder cannot be used. The model itself is not loaded here."""
+    from ticket_api import dependencies
+
+    try:
+        monkeypatch.setenv("KNOWLEDGE_ENABLED", "0")
+        dependencies.get_knowledge_base.cache_clear()
+        assert dependencies.get_knowledge_base() is None
+
+        monkeypatch.setenv("KNOWLEDGE_ENABLED", "1")
+        monkeypatch.setenv("KNOWLEDGE_DIR", str(tmp_path / "kb"))
+        dependencies.get_knowledge_base.cache_clear()
+        opened = dependencies.get_knowledge_base()
+        assert opened.model == "all-MiniLM-L6-v2" and opened.count() == 0
+        assert (tmp_path / "kb").is_dir()
+
+        (tmp_path / "file").write_text("not a folder")
+        monkeypatch.setenv("KNOWLEDGE_DIR", str(tmp_path / "file"))
+        dependencies.get_knowledge_base.cache_clear()
+        assert dependencies.get_knowledge_base() is None
+    finally:
+        dependencies.get_knowledge_base.cache_clear()
