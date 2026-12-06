@@ -31,6 +31,7 @@ function aiApi(port: number, uiPort: number, ai: Record<string, string>) {
       E2E_PASSWORD: process.env.E2E_PASSWORD ?? '',
       PYTHONPATH: 'src',
       AI_TIMEOUT_SECONDS: '20',
+      KNOWLEDGE_DIR: `${process.env.E2E_DIR}/knowledge-${port}`, // Day 17: vector store of this run only
       ...ai,
     },
   }
@@ -67,6 +68,7 @@ export default defineConfig({
         CORS_ORIGINS: 'http://localhost:5174',
         E2E_PASSWORD: process.env.E2E_PASSWORD,
         PYTHONPATH: 'src',
+        KNOWLEDGE_DIR: `${process.env.E2E_DIR}/knowledge-8020`,
       },
     },
     {

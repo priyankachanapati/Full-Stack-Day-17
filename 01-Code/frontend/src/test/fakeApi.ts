@@ -68,6 +68,9 @@ export function installFakeApi(signedIn = true) {
       return found ? json(found) : problem(404, 'Ticket was not found.')
     }],
     [/^GET \/tickets\/\d+\/comments$/, () => json(state.comments)],
+    // Day 17: no suggestions unless a test sets them
+    [/^GET \/tickets\/\d+\/similar\?/, () => json({ query_ticket_id: 7, model: 'test-model', items: [] })],
+    [/^GET \/knowledge\/search\?/, () => json({ query_ticket_id: null, model: 'test-model', items: [] })],
     [/^POST \/tickets$/, ({ body }) => {
       const created = makeTicket({ ...(body as Partial<Ticket>), id: 8 })
       state.tickets = [created, ...state.tickets]

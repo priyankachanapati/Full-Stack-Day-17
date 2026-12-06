@@ -198,3 +198,21 @@ export interface AgentDecisionResult {
   message: string
   tool_calls: AgentToolCall[]
 }
+
+// Day 17 (Mini-Project 2): similar resolved tickets
+export interface SimilarTicket {
+  ticket_id: number
+  title: string
+  status: TicketStatus
+  priority: TicketPriority
+  category: TicketCategory
+  /** Cosine similarity 0–1, higher is closer. */
+  score: number
+  resolution: string | null
+}
+
+export interface SimilarTickets {
+  query_ticket_id: number | null
+  model: string
+  items: SimilarTicket[]
+}

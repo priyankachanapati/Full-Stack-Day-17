@@ -5,6 +5,7 @@ import { EditTicketForm } from '../components/EditTicketForm'
 import { EmptyState } from '../components/EmptyState'
 import { ErrorState } from '../components/ErrorState'
 import { LoadingState } from '../components/LoadingState'
+import { SimilarTickets } from '../components/SimilarTickets'
 import { StatusChange } from '../components/StatusChange'
 import { TicketDetail } from '../components/TicketDetail'
 import { TriagePanel } from '../components/TriagePanel'
@@ -45,6 +46,7 @@ export function TicketDetailPage({ ticketId, headingRef }: TicketDetailPageProps
           <StatusChange ticket={data} onChange={changeStatus} />
           <EditTicketForm key={data.id} ticket={data} onSave={editTicket} />
           {isAgent && <TriagePanel ticket={data} onSaved={afterTriage} />}
+          <SimilarTickets ticket={data} />
           <section aria-labelledby="comments-heading" className="panel">
             <h2 id="comments-heading">Comments</h2>
             {comments.status === 'loading' && !comments.data && <LoadingState message="Loading comments…" />}

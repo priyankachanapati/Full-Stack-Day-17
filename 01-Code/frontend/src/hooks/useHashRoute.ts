@@ -5,12 +5,14 @@ export type Route =
   | { name: 'detail'; id: number }
   | { name: 'assistant' }
   | { name: 'ticketAgent' }
+  | { name: 'knowledge' }
   | { name: 'notFound' }
 
 const listRoute: Route = { name: 'list' }
 const notFoundRoute: Route = { name: 'notFound' }
 const assistantRoute: Route = { name: 'assistant' }
 const ticketAgentRoute: Route = { name: 'ticketAgent' }
+const knowledgeRoute: Route = { name: 'knowledge' }
 const serverRoute: Route = listRoute
 
 let cachedHash: string | undefined
@@ -26,6 +28,7 @@ function parseRoute(hash: string): Route {
   if (path === '' || path === '/') return listRoute
   if (path === '/assistant') return assistantRoute
   if (path === '/ticket-assistant') return ticketAgentRoute
+  if (path === '/knowledge') return knowledgeRoute
 
   const match = /^\/tickets\/(\d+)$/.exec(path)
   if (match === null) return notFoundRoute
