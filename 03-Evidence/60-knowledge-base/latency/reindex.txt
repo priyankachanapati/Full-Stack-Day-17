@@ -1,0 +1,3 @@
+== reindex (first call loads the model), 2026-12-06T14:16:56Z
+{"indexed":2040,"removed":0,"model":"all-MiniLM-L6-v2"}
+HTTP 200, 42.074049 s

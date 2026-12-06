@@ -1,0 +1,412 @@
+{
+  "summary": {
+    "model": "all-MiniLM-L6-v2",
+    "indexed": 40,
+    "queries": 10,
+    "top1_area_matches": 10,
+    "top3_area_matches": 10,
+    "median_latency_ms": 21.0
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "text": "my remote access keeps cutting out and I have to reconnect all the time",
+      "relevant_areas": [
+        "vpn"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 1,
+          "key": "vpn-1",
+          "area": "vpn",
+          "title": "VPN disconnects every 30 minutes",
+          "score": 0.5834,
+          "resolution": "Updated the VPN client to 5.2; the old version had a keep-alive bug."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 18,
+          "key": "wifi-3",
+          "area": "wifi",
+          "title": "Wireless drops when moving between floors",
+          "score": 0.3452,
+          "resolution": "Updated the wireless adapter driver to fix roaming."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 40,
+          "key": "vpn-4",
+          "area": "account",
+          "title": "VPN login says password wrong",
+          "score": 0.318,
+          "resolution": "VPN used the old password from the keychain; updated the saved password."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 21.3,
+      "server_timing": "embed;dur=18.1, search;dur=0.7, db;dur=0.8"
+    },
+    {
+      "id": "Q2",
+      "text": "paper stuck in the copier again",
+      "relevant_areas": [
+        "printer"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 4,
+          "key": "prn-1",
+          "area": "printer",
+          "title": "Printer on floor 2 jams constantly",
+          "score": 0.6079,
+          "resolution": "Replaced the worn pickup roller in tray 2."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 6,
+          "key": "prn-3",
+          "area": "printer",
+          "title": "Printer prints faded pages",
+          "score": 0.5085,
+          "resolution": "Replaced the toner cartridge and ran the cleaning cycle."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 5,
+          "key": "prn-2",
+          "area": "printer",
+          "title": "Print jobs stay in the queue",
+          "score": 0.429,
+          "resolution": "Restarted the print spooler on the print server and cleared stuck jobs."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 21.2,
+      "server_timing": "embed;dur=18.0, search;dur=0.6, db;dur=0.9"
+    },
+    {
+      "id": "Q3",
+      "text": "I changed my password and now I am locked out",
+      "relevant_areas": [
+        "account"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 7,
+          "key": "pwd-1",
+          "area": "account",
+          "title": "Account locked after password change",
+          "score": 0.8272,
+          "resolution": "Old password was saved on the phone mail app; removed it and unlocked the account."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 8,
+          "key": "pwd-2",
+          "area": "account",
+          "title": "Forgot my Windows password",
+          "score": 0.6164,
+          "resolution": "Verified identity and reset the password; user set a new one at first login."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 9,
+          "key": "pwd-3",
+          "area": "account",
+          "title": "Password expired message at login",
+          "score": 0.6057,
+          "resolution": "Changed the expired password at the login screen with the user."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 21.0,
+      "server_timing": "embed;dur=18.0, search;dur=0.6, db;dur=0.7"
+    },
+    {
+      "id": "Q4",
+      "text": "switched to a new mobile and the two-factor app is empty",
+      "relevant_areas": [
+        "mfa"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 10,
+          "key": "mfa-1",
+          "area": "mfa",
+          "title": "New phone, authenticator codes missing",
+          "score": 0.4699,
+          "resolution": "Reset the MFA registration; user enrolled the new phone."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 11,
+          "key": "mfa-2",
+          "area": "mfa",
+          "title": "MFA push notifications do not arrive",
+          "score": 0.2995,
+          "resolution": "Notifications were disabled for the authenticator app; enabled them."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 37,
+          "key": "fac-1",
+          "area": "facilities",
+          "title": "Desk phone has no dial tone",
+          "score": 0.2785,
+          "resolution": "Network cable was in the wrong port; moved it to the phone port."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 20.9,
+      "server_timing": "embed;dur=18.0, search;dur=0.6, db;dur=0.7"
+    },
+    {
+      "id": "Q5",
+      "text": "no new mails are coming into my inbox",
+      "relevant_areas": [
+        "email"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 13,
+          "key": "mail-1",
+          "area": "email",
+          "title": "Outlook not receiving new emails",
+          "score": 0.7182,
+          "resolution": "Mailbox was over quota; archived old mail and enabled online archive."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 15,
+          "key": "mail-3",
+          "area": "email",
+          "title": "Shared mailbox not visible in Outlook",
+          "score": 0.3579,
+          "resolution": "Added the shared mailbox via automapping and restarted Outlook."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 11,
+          "key": "mfa-2",
+          "area": "mfa",
+          "title": "MFA push notifications do not arrive",
+          "score": 0.3239,
+          "resolution": "Notifications were disabled for the authenticator app; enabled them."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 21.1,
+      "server_timing": "embed;dur=18.0, search;dur=0.6, db;dur=0.7"
+    },
+    {
+      "id": "Q6",
+      "text": "second screen stays dark when plugged into the dock",
+      "relevant_areas": [
+        "display"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 22,
+          "key": "mon-1",
+          "area": "display",
+          "title": "External monitor not detected",
+          "score": 0.7637,
+          "resolution": "Updated the docking station firmware and the display driver."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 23,
+          "key": "mon-2",
+          "area": "display",
+          "title": "Screen flickers on docking station",
+          "score": 0.5619,
+          "resolution": "Replaced the damaged DisplayPort cable."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 39,
+          "key": "fac-3",
+          "area": "facilities",
+          "title": "Meeting room screen does not turn on",
+          "score": 0.2969,
+          "resolution": "Replaced the remote batteries and reset the room controller."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 20.9,
+      "server_timing": "embed;dur=18.0, search;dur=0.6, db;dur=0.7"
+    },
+    {
+      "id": "Q7",
+      "text": "people in the call cannot hear me speaking",
+      "relevant_areas": [
+        "meetings"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 28,
+          "key": "aud-1",
+          "area": "meetings",
+          "title": "Teams microphone not working",
+          "score": 0.6347,
+          "resolution": "Teams used the wrong input device; selected the headset microphone and allowed mic access."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 30,
+          "key": "aud-3",
+          "area": "meetings",
+          "title": "Echo during Teams calls",
+          "score": 0.5607,
+          "resolution": "Laptop speakers and mic picked up each other; issued a headset."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 37,
+          "key": "fac-1",
+          "area": "facilities",
+          "title": "Desk phone has no dial tone",
+          "score": 0.4668,
+          "resolution": "Network cable was in the wrong port; moved it to the phone port."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 20.8,
+      "server_timing": "embed;dur=17.9, search;dur=0.6, db;dur=0.7"
+    },
+    {
+      "id": "Q8",
+      "text": "notebook battery empty very quickly",
+      "relevant_areas": [
+        "power"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 19,
+          "key": "bat-1",
+          "area": "power",
+          "title": "Laptop battery drains in an hour",
+          "score": 0.7348,
+          "resolution": "Battery health was 41 %; replaced the battery under warranty."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 20,
+          "key": "bat-2",
+          "area": "power",
+          "title": "Laptop does not charge",
+          "score": 0.4804,
+          "resolution": "Faulty USB-C charger; replaced the power adapter."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 21,
+          "key": "bat-3",
+          "area": "power",
+          "title": "Laptop will not turn on",
+          "score": 0.3884,
+          "resolution": "Performed a hard reset (hold power 30 s with charger connected)."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 21.0,
+      "server_timing": "embed;dur=18.0, search;dur=0.6, db;dur=0.7"
+    },
+    {
+      "id": "Q9",
+      "text": "permission denied when I open a folder on the network share",
+      "relevant_areas": [
+        "shared-drive"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 25,
+          "key": "drv-1",
+          "area": "shared-drive",
+          "title": "Access denied to finance share",
+          "score": 0.618,
+          "resolution": "Added the user to the Finance-RW group after manager approval."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 27,
+          "key": "drv-3",
+          "area": "shared-drive",
+          "title": "Cannot save files to team folder",
+          "score": 0.5242,
+          "resolution": "User only had read rights; granted modify permission on the team folder."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 26,
+          "key": "drv-2",
+          "area": "shared-drive",
+          "title": "Network drive S: missing",
+          "score": 0.4168,
+          "resolution": "Drive mapping script failed; remapped S: through group policy update."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 21.0,
+      "server_timing": "embed;dur=18.0, search;dur=0.6, db;dur=0.7"
+    },
+    {
+      "id": "Q10",
+      "text": "pc got really sluggish since the latest patch",
+      "relevant_areas": [
+        "performance"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "ticket_id": 34,
+          "key": "slow-1",
+          "area": "performance",
+          "title": "Computer very slow after update",
+          "score": 0.6288,
+          "resolution": "Update was still indexing; also removed two startup programs and rebooted."
+        },
+        {
+          "rank": 2,
+          "ticket_id": 17,
+          "key": "wifi-2",
+          "area": "wifi",
+          "title": "Wi-Fi very slow in meeting room B",
+          "score": 0.308,
+          "resolution": "Access point in room B was faulty; facilities replaced it."
+        },
+        {
+          "rank": 3,
+          "ticket_id": 23,
+          "key": "mon-2",
+          "area": "display",
+          "title": "Screen flickers on docking station",
+          "score": 0.2599,
+          "resolution": "Replaced the damaged DisplayPort cable."
+        }
+      ],
+      "top1_area_match": true,
+      "any_top3_area_match": true,
+      "latency_ms": 21.0,
+      "server_timing": "embed;dur=18.0, search;dur=0.6, db;dur=0.7"
+    }
+  ]
+}

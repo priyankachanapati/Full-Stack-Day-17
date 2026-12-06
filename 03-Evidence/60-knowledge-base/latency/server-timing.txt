@@ -1,0 +1,2 @@
+search (50 sequential): embed median 22.1 ms, max 24.0, search median 1.1 ms, max 1.7, db median 0.8 ms, max 1.6
+similar (50 sequential): embed median 21.5 ms, max 25.2, search median 1.0 ms, max 1.5, db median 0.7 ms, max 1.1

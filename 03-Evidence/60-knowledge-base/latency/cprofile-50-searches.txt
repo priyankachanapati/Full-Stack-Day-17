@@ -1,0 +1,23 @@
+         11301 function calls in 1.003 seconds
+
+   Ordered by: cumulative time
+   List reduced from 100 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       50    0.000    0.000    0.972    0.019 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/chromadb/api/types.py:864(__call__)
+       50    0.000    0.000    0.972    0.019 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/chromadb/utils/embedding_functions/onnx_mini_lm_l6_v2.py:258(__call__)
+       50    0.005    0.000    0.972    0.019 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/chromadb/utils/embedding_functions/onnx_mini_lm_l6_v2.py:143(_forward)
+       50    0.960    0.019    0.962    0.019 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:383(run)
+       50    0.000    0.000    0.028    0.001 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/src/ticket_api/knowledge/store.py:101(nearest)
+       50    0.000    0.000    0.015    0.000 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/chromadb/api/models/Collection.py:194(query)
+       50    0.000    0.000    0.014    0.000 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/chromadb/api/rust.py:552(_query)
+       50    0.013    0.000    0.013    0.000 {method 'query' of 'builtins.Bindings' objects}
+       50    0.000    0.000    0.012    0.000 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/src/ticket_api/knowledge/store.py:66(count)
+       50    0.000    0.000    0.012    0.000 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/chromadb/api/models/Collection.py:43(count)
+       50    0.000    0.000    0.012    0.000 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/chromadb/api/rust.py:389(_count)
+       50    0.012    0.000    0.012    0.000 {method 'count' of 'builtins.Bindings' objects}
+       50    0.000    0.000    0.002    0.000 /Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/chromadb/utils/embedding_functions/onnx_mini_lm_l6_v2.py:281(_download_model_if_not_exists)
+      150    0.002    0.000    0.002    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       50    0.002    0.000    0.002    0.000 {method 'encode' of 'tokenizers.Tokenizer' objects}
+
+
