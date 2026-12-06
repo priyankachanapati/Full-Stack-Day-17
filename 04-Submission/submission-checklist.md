@@ -12,7 +12,7 @@
 | p95 < 1.5 s locally | done: 210 ms / 233 ms |
 | Tests (backend, frontend, E2E) | done: 501 / 101 / 15 × 3 runs; coverage 97 % |
 | PR | open, not merged (needs learner approval) |
-| Demo video | done: `03-Evidence/70-demo/Day-17-FS09-demo.mp4` (also in Drive, private) |
+| Demo video | done: `03-Evidence/70-demo/Day-17-FS09-demo.mp4` (also in Drive, anyone with the link can view; embedded in the Google Doc, section 12) |
 | Google Doc | done – learner to read and confirm |
 | Videos A153–A155 | **learner** |
 | 5-minute walkthrough, 2 questions on AI-generated parts, score ≥ 75 % (no criterion < 3) | **learner + reviewer** (script: `02-Documentation/walkthrough-script.md`) |
