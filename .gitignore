@@ -28,3 +28,6 @@
 **/vscode-driver/state/
 .vsd/
 **/knowledge-db/
+# Day 17: Playwright HTML reports embed typed values (throwaway e2e password); keep them local
+03-Evidence/30-e2e/run-*/html-report/*
+!03-Evidence/30-e2e/run-*/html-report/results.json
