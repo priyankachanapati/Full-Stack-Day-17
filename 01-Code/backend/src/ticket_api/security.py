@@ -10,10 +10,12 @@ from argon2.exceptions import InvalidHashError, VerificationError
 from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy import Select, false, select
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from ticket_api import errors, models
-from ticket_api.database import get_session
+from ticket_api.database import get_async_session, get_session
 
 ALGORITHM = "HS256"
 ISSUER = "ticket-api"
@@ -53,10 +55,8 @@ def create_token(user_id: int, now: datetime | None = None) -> str:
     return jwt.encode(claims, jwt_secret(), algorithm=ALGORITHM)
 
 
-def get_current_user(
-    token: Annotated[str | None, Depends(oauth2_scheme)],
-    db: Annotated[Session, Depends(get_session)],
-) -> models.User:
+def user_id_from_token(token: str | None) -> int:
+    """The user id in a valid access token; anything else is 401."""
     if token is None:
         raise errors.Unauthenticated("Sign in to continue.")
     try:
@@ -67,22 +67,60 @@ def get_current_user(
             issuer=ISSUER,
             options={"require": ["sub", "iss", "iat", "exp"]},
         )
-        user = db.get(models.User, int(claims["sub"]))
+        return int(claims["sub"])
     except jwt.ExpiredSignatureError as exc:
         raise errors.Unauthenticated("Your session has expired. Sign in again.") from exc
     except (jwt.InvalidTokenError, ValueError) as exc:
         raise errors.Unauthenticated("The access token is not valid.") from exc
+
+
+def get_current_user(
+    token: Annotated[str | None, Depends(oauth2_scheme)],
+    db: Annotated[Session, Depends(get_session)],
+) -> models.User:
+    user = db.get(models.User, user_id_from_token(token))
+    if user is None:
+        raise errors.Unauthenticated("The access token is not valid.")
+    return user
+
+
+async def get_current_user_async(
+    token: Annotated[str | None, Depends(oauth2_scheme)],
+    db: Annotated[AsyncSession, Depends(get_async_session)],
+) -> models.User:
+    """Day 17: the same check for the async routes, on the request's async session."""
+    user = await db.get(models.User, user_id_from_token(token))
     if user is None:
         raise errors.Unauthenticated("The access token is not valid.")
     return user
 
 
 CurrentUser = Annotated[models.User, Depends(get_current_user)]
+AsyncCurrentUser = Annotated[models.User, Depends(get_current_user_async)]
 
 
 def require_agent(user: CurrentUser) -> models.User:
     if user.role != "agent":
         raise errors.Forbidden("Only agents can do this.")
+    return user
+
+
+def require_agent_async(user: AsyncCurrentUser) -> models.User:
+    if user.role != "agent":
+        raise errors.Forbidden("Only agents can do this.")
+    return user
+
+
+async def authenticate_async(db: AsyncSession, email: str, password: str) -> models.User | None:
+    """Day 17: async lookup; the Argon2 check (CPU work, ~50 ms) runs in a worker thread so it does
+    not block the event loop."""
+    user = await db.scalar(select(models.User).where(models.User.email == email.strip().lower()))
+    try:
+        await run_in_threadpool(
+            hasher.verify, user.password_hash if user else _UNUSED_HASH, password
+        )
+    except (VerificationError, InvalidHashError):
+        return None
     return user
 
 

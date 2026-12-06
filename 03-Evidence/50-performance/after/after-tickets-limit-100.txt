@@ -1,0 +1,47 @@
+== after: GET /tickets?limit=100  (hey -n 500 -c 10, 2026-12-06T14:11:53Z)
+
+Summary:
+  Total:	4.9805 secs
+  Slowest:	0.1519 secs
+  Fastest:	0.0254 secs
+  Average:	0.0992 secs
+  Requests/sec:	100.3911
+  
+  Total data:	18066000 bytes
+  Size/request:	36132 bytes
+
+Response time histogram:
+  0.025 [1]	|
+  0.038 [1]	|
+  0.051 [1]	|
+  0.063 [4]	|■
+  0.076 [16]	|■■■
+  0.089 [86]	|■■■■■■■■■■■■■■
+  0.101 [249]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.114 [52]	|■■■■■■■■
+  0.127 [19]	|■■■
+  0.139 [57]	|■■■■■■■■■
+  0.152 [14]	|■■
+
+
+Latency distribution:
+  10%% in 0.0843 secs
+  25%% in 0.0893 secs
+  50%% in 0.0941 secs
+  75%% in 0.1033 secs
+  90%% in 0.1315 secs
+  95%% in 0.1364 secs
+  99%% in 0.1471 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0003 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0001 secs
+  resp wait:	0.0990 secs, 0.0254 secs, 0.1514 secs
+  resp read:	0.0002 secs, 0.0000 secs, 0.0018 secs
+
+Status code distribution:
+  [200]	500 responses
+
+
+

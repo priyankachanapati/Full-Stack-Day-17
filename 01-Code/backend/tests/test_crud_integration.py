@@ -46,7 +46,9 @@ def create(client, **changes) -> dict:
 
 
 def test_memory_database_is_separate_from_the_application_database(memory_engine):
-    assert str(memory_engine.url) == "sqlite://"  # in memory: no file at all
+    # in memory: no file at all (Day 17: a named shared-cache memory database, see conftest.py)
+    assert memory_engine.url.database.startswith("file:memdb_")
+    assert memory_engine.url.query == {"mode": "memory", "cache": "shared", "uri": "true"}
     assert memory_engine.url != database.engine.url
     assert {"users", "tickets", "comments", "agent_actions"} <= set(
         inspect(memory_engine).get_table_names()

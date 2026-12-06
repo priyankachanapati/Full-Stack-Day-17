@@ -1,0 +1,3 @@
+GET /tickets?limit=100           -> 200, 4 SQL statements
+GET /tickets/5000/comments       -> 200, 5 SQL statements
+GET /dashboard                   -> 200, 4 SQL statements

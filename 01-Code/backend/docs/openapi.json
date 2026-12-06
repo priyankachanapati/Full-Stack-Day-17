@@ -2,11 +2,14 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Ticket API",
-    "version": "2.3.0"
+    "version": "2.4.0"
   },
   "paths": {
     "/health": {
       "get": {
+        "tags": [
+          "system"
+        ],
         "summary": "Health",
         "operationId": "health_health_get",
         "responses": {
@@ -25,6 +28,9 @@
     },
     "/users": {
       "get": {
+        "tags": [
+          "auth"
+        ],
         "summary": "List Users",
         "operationId": "list_users_users_get",
         "responses": {
@@ -70,6 +76,9 @@
         ]
       },
       "post": {
+        "tags": [
+          "auth"
+        ],
         "summary": "Register",
         "description": "Everyone registers as an employee; the client cannot choose a role.",
         "operationId": "register_users_post",
@@ -119,6 +128,9 @@
     },
     "/token": {
       "post": {
+        "tags": [
+          "auth"
+        ],
         "summary": "Login",
         "operationId": "login_token_post",
         "requestBody": {
@@ -167,6 +179,9 @@
     },
     "/users/me": {
       "get": {
+        "tags": [
+          "auth"
+        ],
         "summary": "Me",
         "operationId": "me_users_me_get",
         "responses": {
@@ -200,6 +215,9 @@
     },
     "/dashboard": {
       "get": {
+        "tags": [
+          "tickets"
+        ],
         "summary": "Dashboard",
         "operationId": "dashboard_dashboard_get",
         "responses": {
@@ -233,6 +251,9 @@
     },
     "/tickets": {
       "get": {
+        "tags": [
+          "tickets"
+        ],
         "summary": "List Tickets",
         "operationId": "list_tickets_tickets_get",
         "security": [
@@ -342,6 +363,9 @@
         }
       },
       "post": {
+        "tags": [
+          "tickets"
+        ],
         "summary": "Create Ticket",
         "operationId": "create_ticket_tickets_post",
         "security": [
@@ -395,6 +419,9 @@
     },
     "/tickets/{ticket_id}": {
       "get": {
+        "tags": [
+          "tickets"
+        ],
         "summary": "Get Ticket",
         "operationId": "get_ticket_tickets__ticket_id__get",
         "security": [
@@ -467,6 +494,9 @@
         }
       },
       "patch": {
+        "tags": [
+          "tickets"
+        ],
         "summary": "Update Ticket",
         "operationId": "update_ticket_tickets__ticket_id__patch",
         "security": [
@@ -551,6 +581,9 @@
     },
     "/tickets/{ticket_id}/status": {
       "patch": {
+        "tags": [
+          "tickets"
+        ],
         "summary": "Update Status",
         "operationId": "update_status_tickets__ticket_id__status_patch",
         "security": [
@@ -645,6 +678,9 @@
     },
     "/tickets/{ticket_id}/comments": {
       "get": {
+        "tags": [
+          "tickets"
+        ],
         "summary": "List Comments",
         "operationId": "list_comments_tickets__ticket_id__comments_get",
         "security": [
@@ -721,6 +757,9 @@
         }
       },
       "post": {
+        "tags": [
+          "tickets"
+        ],
         "summary": "Create Comment",
         "operationId": "create_comment_tickets__ticket_id__comments_post",
         "security": [
@@ -805,6 +844,9 @@
     },
     "/tickets/{ticket_id}/triage": {
       "post": {
+        "tags": [
+          "ai"
+        ],
         "summary": "Triage Ticket",
         "description": "Suggests category, priority and a reply. Changes nothing on the ticket.",
         "operationId": "triage_ticket_tickets__ticket_id__triage_post",
@@ -880,6 +922,9 @@
     },
     "/tickets/{ticket_id}/triage/decision": {
       "post": {
+        "tags": [
+          "ai"
+        ],
         "summary": "Save Triage Decision",
         "description": "Applies the agent's final category, priority and reply, and logs the decision.",
         "operationId": "save_triage_decision_tickets__ticket_id__triage_decision_post",
@@ -975,6 +1020,9 @@
     },
     "/triage-log": {
       "get": {
+        "tags": [
+          "ai"
+        ],
         "summary": "Triage Log",
         "operationId": "triage_log_triage_log_get",
         "security": [
@@ -1046,6 +1094,9 @@
     },
     "/chat": {
       "post": {
+        "tags": [
+          "ai"
+        ],
         "summary": "Chat",
         "description": "Streams the assistant's answer as delta events, then a done or error event.",
         "operationId": "chat_chat_post",
@@ -1116,6 +1167,9 @@
     },
     "/agent/ask": {
       "post": {
+        "tags": [
+          "agent"
+        ],
         "summary": "Agent Ask",
         "description": "Runs the Ticket Assistant for the signed-in person. Read tools run directly; a comment is\nonly proposed (status approval_required) and needs the person's decision.",
         "operationId": "agent_ask_agent_ask_post",
@@ -1180,6 +1234,9 @@
     },
     "/agent/actions/{action_id}/decision": {
       "post": {
+        "tags": [
+          "agent"
+        ],
         "summary": "Agent Decision",
         "description": "The human approval step. Only the person who asked can decide; the decision is the only\nway an approval is created. Approve + execute writes through the ticket MCP server.",
         "operationId": "agent_decision_agent_actions__action_id__decision_post",
@@ -1266,6 +1323,9 @@
     },
     "/agent/traces/{trace_id}": {
       "get": {
+        "tags": [
+          "agent"
+        ],
         "summary": "Agent Trace",
         "description": "The tool-call log of one request. Employees see their own traces; agents see all.",
         "operationId": "agent_trace_agent_traces__trace_id__get",
@@ -1332,6 +1392,251 @@
             }
           }
         }
+      }
+    },
+    "/tickets/{ticket_id}/similar": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Similar Tickets",
+        "description": "Resolved or closed tickets most similar to this one (never the ticket itself).",
+        "operationId": "similar_tickets_tickets__ticket_id__similar_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 1,
+              "description": "How many suggestions (default 3)",
+              "default": 3,
+              "title": "Limit"
+            },
+            "description": "How many suggestions (default 3)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimilarTickets"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "AI provider unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/search": {
+      "get": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Search Knowledge",
+        "description": "Free-text search over resolved and closed tickets.",
+        "operationId": "search_knowledge_knowledge_search_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 500,
+              "description": "Problem description",
+              "title": "Q"
+            },
+            "description": "Problem description"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 1,
+              "description": "How many suggestions (default 3)",
+              "default": 3,
+              "title": "Limit"
+            },
+            "description": "How many suggestions (default 3)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimilarTickets"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "AI provider unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/reindex": {
+      "post": {
+        "tags": [
+          "knowledge"
+        ],
+        "summary": "Reindex",
+        "description": "Rebuilds the index from the database: every resolved or closed ticket, nothing else.",
+        "operationId": "reindex_knowledge_reindex_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeReindex"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "AI provider unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     }
   },
@@ -1825,6 +2130,132 @@
           "status"
         ],
         "title": "Health"
+      },
+      "KnowledgeReindex": {
+        "properties": {
+          "indexed": {
+            "type": "integer",
+            "title": "Indexed"
+          },
+          "removed": {
+            "type": "integer",
+            "title": "Removed"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          }
+        },
+        "type": "object",
+        "required": [
+          "indexed",
+          "removed",
+          "model"
+        ],
+        "title": "KnowledgeReindex"
+      },
+      "SimilarTicket": {
+        "properties": {
+          "ticket_id": {
+            "type": "integer",
+            "title": "Ticket Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "resolved",
+              "closed"
+            ],
+            "title": "Status"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Priority"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "access",
+              "hardware",
+              "software",
+              "network",
+              "facilities",
+              "other"
+            ],
+            "title": "Category"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score",
+            "description": "Cosine similarity of the two texts, 0 to 1 (higher is closer)"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution",
+            "description": "The latest agent comment on that ticket, if any"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "title",
+          "status",
+          "priority",
+          "category",
+          "score",
+          "resolution"
+        ],
+        "title": "SimilarTicket"
+      },
+      "SimilarTickets": {
+        "properties": {
+          "query_ticket_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query Ticket Id"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SimilarTicket"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "items"
+        ],
+        "title": "SimilarTickets"
       },
       "StatusUpdate": {
         "properties": {

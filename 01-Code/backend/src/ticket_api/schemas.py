@@ -289,3 +289,30 @@ class AgentDecisionResult(BaseModel):
     comment_id: int | None
     message: str
     tool_calls: list[AgentToolCall]
+
+
+# Day 17 (Mini-Project 2): similar resolved tickets
+
+
+class SimilarTicket(BaseModel):
+    ticket_id: int
+    title: str
+    status: Status
+    priority: Priority
+    category: Category
+    score: float = Field(
+        description="Cosine similarity of the two texts, 0 to 1 (higher is closer)"
+    )
+    resolution: str | None = Field(description="The latest agent comment on that ticket, if any")
+
+
+class SimilarTickets(BaseModel):
+    query_ticket_id: int | None = None
+    model: str
+    items: list[SimilarTicket]
+
+
+class KnowledgeReindex(BaseModel):
+    indexed: int
+    removed: int
+    model: str

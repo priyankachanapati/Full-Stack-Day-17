@@ -15,6 +15,7 @@ TICKET_ENDPOINTS = {
     "change status": ("PATCH", "/tickets/{id}/status", {"status": "in_progress"}, 200),
     "read comments": ("GET", "/tickets/{id}/comments", None, 200),
     "add comment": ("POST", "/tickets/{id}/comments", {"body": "Hello"}, 201),
+    "similar tickets (Day 17)": ("GET", "/tickets/{id}/similar", None, 200),
 }
 # Only agents triage. Employees, including the ticket owner, are refused.
 AGENT_TICKET_ENDPOINTS = {
@@ -40,6 +41,18 @@ OTHER_ENDPOINTS = {
     "list users": ("GET", "/users", None, {"owner": 403, "other": 403, "agent": 200}),
     "triage log": ("GET", "/triage-log", None, {"owner": 403, "other": 403, "agent": 200}),
     "chat": ("POST", "/chat", CHAT, {"owner": 200, "other": 200, "agent": 200}),
+    "knowledge search (Day 17)": (
+        "GET",
+        "/knowledge/search?q=laptop+broken",
+        None,
+        {"owner": 200, "other": 200, "agent": 200},
+    ),
+    "knowledge reindex (Day 17)": (
+        "POST",
+        "/knowledge/reindex",
+        None,
+        {"owner": 403, "other": 403, "agent": 200},
+    ),
 }
 # Day 15 Ticket Assistant. Without a model client /agent/ask answers 503 after the sign-in check;
 # unknown approval and trace ids are 404 for everyone signed in (ownership: test_agent_api.py).
@@ -130,7 +143,7 @@ def test_agent_assistant_endpoints(anonymous, db, people, name, caller):
 
 def test_matrix_covers_every_endpoint():
     tested = {
-        (path.replace("{id}", "{ticket_id}"), method.lower())
+        (path.replace("{id}", "{ticket_id}").split("?")[0], method.lower())
         for method, path, *_ in [
             *TICKET_ENDPOINTS.values(),
             *AGENT_TICKET_ENDPOINTS.values(),

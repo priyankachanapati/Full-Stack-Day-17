@@ -1,6 +1,7 @@
 import ipaddress
 import secrets
 import socket
+import uuid
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -9,13 +10,22 @@ from ai_fakes import FakeProvider
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
+from kb_fakes import memory_knowledge_base
 from sqlalchemy import create_engine, event
+from sqlalchemy.ext.asyncio import async_sessionmaker
 from sqlalchemy.orm import Session, sessionmaker
-from sqlalchemy.pool import StaticPool
+from sqlalchemy.pool import NullPool, StaticPool
 
 from ticket_api import security
-from ticket_api.database import Base, get_session, make_engine
-from ticket_api.main import app, get_agent_client, get_provider
+from ticket_api.database import (
+    Base,
+    get_async_session,
+    get_session,
+    make_async_engine,
+    make_engine,
+)
+from ticket_api.knowledge.store import KnowledgeBase
+from ticket_api.main import app, get_agent_client, get_knowledge_base, get_provider
 from ticket_api.models import User
 
 ROOT = Path(__file__).parents[1]
@@ -72,10 +82,15 @@ def no_external_network(monkeypatch: pytest.MonkeyPatch) -> list[str]:
 @pytest.fixture
 def memory_engine():
     """Day 16: an in-memory SQLite database for one test. StaticPool keeps the single connection
-    alive across sessions (otherwise every connection would see a new, empty database). The schema
-    comes from the models; the migrations are tested separately on a file (see `db`)."""
+    alive across sessions (otherwise the database would disappear). The schema comes from the
+    models; the migrations are tested separately on a file (see `db`).
+    Day 17: a named, shared-cache in-memory database, so the API's async sessions (aiosqlite) can
+    open the same database; it still lives only in memory and only for this test."""
+    name = f"memdb_{uuid.uuid4().hex}"
     engine = create_engine(
-        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+        f"sqlite:///file:{name}?mode=memory&cache=shared&uri=true",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
     )
 
     @event.listens_for(engine, "connect")
@@ -94,8 +109,28 @@ def memory_db(memory_engine) -> Iterator[Session]:
         yield session
 
 
+def use_database(url: str):
+    """Day 17: points the API's async sessions at the test database (NullPool: a connection per
+    session, nothing left open between tests)."""
+    engine = make_async_engine(url, poolclass=NullPool)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+
+    async def override():
+        async with factory() as session:
+            yield session
+
+    app.dependency_overrides[get_async_session] = override
+    return engine
+
+
 @pytest.fixture
-def memory_client(memory_engine, provider) -> Iterator[TestClient]:
+def knowledge() -> KnowledgeBase:
+    """Day 17: an empty in-memory vector store with the deterministic test embedder."""
+    return memory_knowledge_base()
+
+
+@pytest.fixture
+def memory_client(memory_engine, provider, knowledge) -> Iterator[TestClient]:
     """The API on the in-memory database; every request gets its own session."""
     factory = sessionmaker(bind=memory_engine)
 
@@ -104,6 +139,8 @@ def memory_client(memory_engine, provider) -> Iterator[TestClient]:
             yield session
 
     app.dependency_overrides[get_session] = override
+    use_database(str(memory_engine.url))
+    app.dependency_overrides[get_knowledge_base] = lambda: knowledge
     app.dependency_overrides[get_provider] = lambda: provider
     app.dependency_overrides[get_agent_client] = lambda: None
     with TestClient(app, raise_server_exceptions=False) as test_client:
@@ -131,7 +168,7 @@ def db(tmp_path: Path) -> Iterator[Session]:
 
 
 @pytest.fixture
-def anonymous(db: Session, provider: FakeProvider) -> Iterator[TestClient]:
+def anonymous(db: Session, provider: FakeProvider, knowledge) -> Iterator[TestClient]:
     factory = sessionmaker(bind=db.get_bind())
 
     def override() -> Iterator[Session]:
@@ -139,9 +176,12 @@ def anonymous(db: Session, provider: FakeProvider) -> Iterator[TestClient]:
             yield session
 
     app.dependency_overrides[get_session] = override
+    engine = use_database(db.get_bind().url.render_as_string(hide_password=False))
+    app.dependency_overrides[get_knowledge_base] = lambda: knowledge
     app.dependency_overrides[get_provider] = lambda: provider
     app.dependency_overrides[get_agent_client] = lambda: None  # agent tests set their own model
     with TestClient(app, raise_server_exceptions=False) as test_client:
+        test_client.async_engine = engine  # Day 17: tests can count the API's SQL statements
         yield test_client
     app.dependency_overrides.clear()
 

@@ -3,7 +3,7 @@
 Support tickets with login, employee and agent roles, and SLA tracking. Details: `docs/architecture.md`.
 
 ## Map
-- `backend/src/ticket_api/`: `main.py` routes, `security.py` login and permissions, `sla.py` SLA rules, `models.py`, `schemas.py`, `errors.py`
+- `backend/src/ticket_api/`: `main.py` app + middleware, `routers/` APIRouter modules (system, auth, tickets, ai, agent, knowledge), `dependencies.py`, `knowledge/` embeddings + vector store, `security.py` login and permissions, `sla.py` SLA rules, `models.py`, `schemas.py`, `errors.py`
 - `backend/src/ticket_service/`: status rules from Day 9; don't edit
 - `backend/tests/`, `backend/migrations/`
 - `frontend/src/`: `pages/`, `components/`, `hooks/`, `services/`, `types/`; `frontend/e2e/` Playwright
