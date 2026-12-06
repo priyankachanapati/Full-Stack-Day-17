@@ -36,3 +36,6 @@ unchanged; manifest `02-Documentation/reused-code-day16-aef2241.sha256`). Work o
     cd 01-Code/backend && PYTHONPATH=src uv run python eval/knowledge/run_kb_eval.py <dir>
 
 Environment: `KNOWLEDGE_DIR` (ChromaDB folder, default `knowledge-db`), `KNOWLEDGE_ENABLED=0` turns the feature off.
+
+Document (private Google Doc): https://docs.google.com/document/d/1PM58RPxVje2YkSYb4Go8fkWwjZzlvIsCo8XZMPacChI/edit – its file links point to branch `001-debugging-performance-kb-search`.
+Demo video (private, Google Drive): https://drive.google.com/file/d/1wYXfmOlS2In5yz2dunkwutrEJoYRAW0R/view
