@@ -76,6 +76,8 @@ app = FastAPI(
 )
 errors.register(app)
 
+app.add_middleware(errors.UnexpectedErrors)  # Day 17: added before CORS, so CORS wraps it
+
 origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 if origins:
     app.add_middleware(

@@ -76,6 +76,41 @@ def responses(*codes: int) -> dict:
     return {code: {"description": names[code], "content": content} for code in codes}
 
 
+class UnexpectedErrors:
+    """Day 17: turns an unexpected exception into a 500 Problem response INSIDE the CORS middleware.
+
+    Found with DevTools: FastAPI's Exception handler runs in the outermost (server-error)
+    middleware, so its
+    500 carried no Access-Control-Allow-Origin header. The browser then reported a CORS error, the
+    500 body
+    was hidden from the page, and the app said "Cannot reach the server" instead of showing a server
+    error.
+    """
+
+    def __init__(self, app) -> None:
+        self.app = app
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        started = False
+
+        async def tracking_send(message) -> None:
+            nonlocal started
+            started = started or message["type"] == "http.response.start"
+            await send(message)
+
+        try:
+            await self.app(scope, receive, tracking_send)
+        except Exception as exc:
+            if started:  # part of the response is already out; nothing safe to replace it with
+                raise
+            logger.error("Unhandled error", exc_info=exc)
+            response = problem(500, "internal", "Internal error", "An unexpected error occurred.")
+            await response(scope, receive, send)
+
+
 def register(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def _api(_: Request, exc: ApiError) -> JSONResponse:

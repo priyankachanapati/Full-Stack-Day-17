@@ -1,0 +1,13 @@
+diff --git a/01-Code/backend/src/ticket_api/sla.py b/01-Code/backend/src/ticket_api/sla.py
+index 6639c0a..ea3fc20 100644
+--- a/01-Code/backend/src/ticket_api/sla.py
++++ b/01-Code/backend/src/ticket_api/sla.py
+@@ -5,7 +5,7 @@ from datetime import UTC, datetime, time, timedelta
+ 
+ SLA_HOURS = {"high": 24, "medium": 72, "low": 120}
+ ACTIVE_STATUSES = frozenset({"open", "in_progress"})
+-STATUSES = ("open", "in_progress", "resolved", "closed")
++STATUSES = ("open", "in-progress", "resolved", "closed")
+ SATURDAY = 5
+ 
+ 

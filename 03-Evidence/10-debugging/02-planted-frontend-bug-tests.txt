@@ -1,0 +1,4 @@
+   × filters are sent to the API and reset paging 1063ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/TicketsPage.test.tsx > filters are sent to the API and reset paging
+      Tests  1 failed | 90 passed (91)

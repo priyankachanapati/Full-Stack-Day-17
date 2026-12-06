@@ -1,0 +1,9 @@
+{
+  "name": "day17-debug-driver",
+  "displayName": "Day 17 debugging-lab driver",
+  "publisher": "local",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.90.0" },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js"
+}

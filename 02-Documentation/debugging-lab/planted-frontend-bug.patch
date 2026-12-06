@@ -1,0 +1,13 @@
+diff --git a/01-Code/frontend/src/components/TicketFilters.tsx b/01-Code/frontend/src/components/TicketFilters.tsx
+index 9801a08..51765ee 100644
+--- a/01-Code/frontend/src/components/TicketFilters.tsx
++++ b/01-Code/frontend/src/components/TicketFilters.tsx
+@@ -30,7 +30,7 @@ export function TicketFilters({ filters, onChange }: TicketFiltersProps) {
+           <select
+             {...field}
+             value={filters.priority ?? ''}
+-            onChange={(e) => onChange({ ...filters, priority: priorities.find((p) => p === e.target.value) })}
++            onChange={(e) => onChange({ ...filters, status: priorities.find((p) => p === e.target.value) as never })}
+           >
+             <option value="">All priorities</option>
+             {priorities.map((value) => <option key={value} value={value}>{value}</option>)}

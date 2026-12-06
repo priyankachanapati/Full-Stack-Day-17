@@ -1,0 +1,15 @@
+  File "/Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/src/ticket_api/main.py", line 178, in dashboard
+    return schemas.Dashboard(**sla.summarise(rows, now), sla_hours=sla.SLA_HOURS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vamsi/Documents/Full-Stack-Training/Day-17-FS09/01-Code/backend/.venv/lib/python3.12/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Dashboard
+in_progress
+  Field required [type=missing, input_value={'total': 0, 'open': 0, '...edium': 72, 'low': 120}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+=========================== short test summary info ============================
+FAILED tests/test_dashboard.py::test_dashboard_counts_by_role - KeyError: 'sl...
+FAILED tests/test_dashboard.py::test_dashboard_contains_no_details - Assertio...
+FAILED tests/test_dashboard.py::test_dashboard_without_tickets_is_zero - KeyE...
+3 failed, 12 passed in 1.37s

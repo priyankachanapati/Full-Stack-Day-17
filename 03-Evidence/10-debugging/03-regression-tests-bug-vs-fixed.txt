@@ -1,0 +1,11 @@
+# Regression tests with the planted bugs applied again (both must fail), 2026-12-06T14:02:10Z
+   × choosing a priority changes only the priority filter 35ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 1 passed (2)
+FAILED tests/test_debugging_lab.py::test_sla_statuses_are_exactly_the_ticket_statuses
+FAILED tests/test_debugging_lab.py::test_dashboard_counts_an_in_progress_ticket
+2 failed, 1 passed in 0.27s
+
+# After the fix
+      Tests  2 passed (2)
+3 passed in 0.21s
