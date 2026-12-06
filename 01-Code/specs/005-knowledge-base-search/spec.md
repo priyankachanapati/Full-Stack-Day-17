@@ -53,7 +53,7 @@ Cost: ~80 MB model download on first use; quality below large hosted embedding m
 The `Embedder` protocol keeps the model replaceable by a hosted embedding API with one new class.
 
 ## Evaluation (defined before running it)
-- Corpus: 40 synthetic resolved tickets in 12 problem areas (`backend/eval/knowledge/resolved_tickets.json`).
+- Corpus: 40 synthetic resolved tickets in 13 problem areas (`backend/eval/knowledge/resolved_tickets.json`).
 - 10 test queries written in different words from the tickets (paraphrases, symptoms), each with the problem area
   it belongs to (`queries.json`), fixed before the first run.
 - A query is **relevant** when the **top-1** suggestion is a ticket that solves the same problem (same problem
