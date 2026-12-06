@@ -1,0 +1,47 @@
+== before: GET /dashboard  (hey -n 500 -c 10, 2026-12-06T13:24:17Z)
+
+Summary:
+  Total:	51.1568 secs
+  Slowest:	2.1080 secs
+  Fastest:	0.0869 secs
+  Average:	1.0200 secs
+  Requests/sec:	9.7739
+  
+  Total data:	68000 bytes
+  Size/request:	136 bytes
+
+Response time histogram:
+  0.087 [1]	|
+  0.289 [2]	|
+  0.491 [8]	|■
+  0.693 [3]	|
+  0.895 [9]	|■
+  1.097 [401]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.300 [72]	|■■■■■■■
+  1.502 [1]	|
+  1.704 [1]	|
+  1.906 [1]	|
+  2.108 [1]	|
+
+
+Latency distribution:
+  10%% in 0.9720 secs
+  25%% in 0.9996 secs
+  50%% in 1.0191 secs
+  75%% in 1.0530 secs
+  90%% in 1.1313 secs
+  95%% in 1.1693 secs
+  99%% in 1.2546 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0004 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  resp wait:	1.0199 secs, 0.0869 secs, 2.1078 secs
+  resp read:	0.0002 secs, 0.0000 secs, 0.0048 secs
+
+Status code distribution:
+  [200]	500 responses
+
+
+

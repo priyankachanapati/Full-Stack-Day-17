@@ -22,3 +22,8 @@
 # Day 16: Playwright HTML reports embed step values, including the throwaway e2e password; keep them local
 03-Evidence/10-e2e/run-*/html-report/*
 !03-Evidence/10-e2e/run-*/html-report/results.json
+
+# Day 17: debugging lab database and VS Code launch secrets
+**/debug-lab/data/
+**/vscode-driver/state/
+.vsd/
